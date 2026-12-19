@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640"
+     viewBox="0 0 1280 640" role="img"
+     aria-labelledby="title description">
+  <title id="title">Argonaut</title>
+  <desc id="description">
+    Argonaut hashes and verifies passwords with Argon2id.
+  </desc>
+  <rect width="1280" height="640" fill="#10243a"/>
+  <circle cx="1020" cy="120" r="210" fill="#173a56"/>
+  <path d="M0 480 Q220 420 440 480 T880 480 T1280 480 V640 H0Z"
+        fill="#174a64"/>
+  <path d="M0 535 Q240 475 480 535 T960 535 T1440 535 V640 H0Z"
+        fill="#1d6678"/>
+  <g fill="none" stroke="#f2c66d" stroke-linecap="round"
+     stroke-linejoin="round" stroke-width="12">
+    <path d="M920 360 H1090 A45 45 0 0 1 1135 405 V430
+             A45 45 0 0 1 1090 475 H920 A45 45 0 0 1 875 430
+             V405 A45 45 0 0 1 920 360Z"/>
+    <circle cx="1005" cy="417" r="18"/>
+    <path d="M1005 435 V455"/>
+    <path d="M1005 342 V280"/>
+    <path d="M1005 280 L1085 340 H1005Z"/>
+    <path d="M1005 280 L925 340 H1005Z"/>
+    <path d="M865 495 Q1005 550 1145 495"/>
+  </g>
+  <text x="96" y="260" fill="#f4f7fa"
+        font-family="Arial, sans-serif" font-size="92" font-weight="700">
+    Argonaut
+  </text>
+  <text x="102" y="330" fill="#b9cad8"
+        font-family="Arial, sans-serif" font-size="30">
+    Rust service for Argon2id password hashing
+  </text>
+</svg>

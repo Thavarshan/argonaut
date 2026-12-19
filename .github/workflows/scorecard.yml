@@ -1,0 +1,42 @@
+---
+name: Scorecard supply-chain security
+
+on:
+  branch_protection_rule:
+  schedule:
+    - cron: "23 5 * * 1"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  analysis:
+    name: Scorecard analysis
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+      id-token: write
+    steps:
+      - name: Check out the repository
+        # v4.2.2
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run Scorecard
+        # v2.4.1
+        uses: "ossf/scorecard-action@ea651e62978af7915d09fe2e282747c798bf2dab\
+          "
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+      - name: Upload SARIF results
+        # v3
+        uses: "github/codeql-action/upload-sarif@6c5e0c29fc5fd9142d11e4ec66d615\
+          dd8aeeb0fc"
+        with:
+          sarif_file: results.sarif

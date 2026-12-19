@@ -1,0 +1,26 @@
+---
+services:
+  argonaut:
+    build:
+      context: .
+    image: argonaut:local
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PORT: "8080"
+      ARGONAUT_HMAC_SECRET: "${ARGONAUT_HMAC_SECRET:?set the secret}"
+      ARGONAUT_HMAC_SECRET_PREVIOUS: "${ARGONAUT_HMAC_SECRET_PREVIOUS:-}"
+      ARGONAUT_MEMORY_KIB: "${ARGONAUT_MEMORY_KIB:-19456}"
+      ARGONAUT_ITERATIONS: "${ARGONAUT_ITERATIONS:-2}"
+      ARGONAUT_PARALLELISM: "${ARGONAUT_PARALLELISM:-1}"
+      ARGONAUT_MAX_CONCURRENT_HASHES: "${ARGONAUT_MAX_CONCURRENT_HASHES:-4}"
+      ARGONAUT_QUEUE_TIMEOUT_MS: "${ARGONAUT_QUEUE_TIMEOUT_MS:-2000}"
+      ARGONAUT_MAX_PASSWORD_BYTES: "${ARGONAUT_MAX_PASSWORD_BYTES:-1024}"
+      ARGONAUT_CLOCK_SKEW_SECONDS: "${ARGONAUT_CLOCK_SKEW_SECONDS:-30}"
+      ARGONAUT_LOG: "${ARGONAUT_LOG:-info}"

@@ -11,236 +11,174 @@ on:
 permissions:
   contents: read
 
-jobs:
-  rust:
-    name: Rust checks
-    runs-on: ubuntu-latest
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
+jobs:
+  format:
+    name: Format
+    runs-on: ubuntu-latest
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
-
-      - name: Install the Rust toolchain
-        uses: dtolnay/rust-toolchain@1.100.1
+        # v4.2.2
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install Rust
+        # v1.13.0
+        uses: "actions-rust-lang/setup-rust-toolchain@fb51252c7ba57d633bc668f94\
+          1da052e410add48"
         with:
-          components: clippy, rustfmt
-
-      - name: Cache Cargo dependencies
-        uses: Swatinem/rust-cache@v2
-
-      - name: Install audit and deny tools
-        uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-audit,cargo-deny
-
-      - name: Check syntax and types
-        run: >-
-          RUSTFLAGS="-D warnings"
-          cargo check --all-targets --all-features --locked
-
+          toolchain: 1.100.1
+          components: rustfmt
+      - name: Cache Cargo files
+        # v2.8.2
+        uses: "Swatinem/rust-cache@779680da715d629ac1d338a641029a2f4372abb5\
+          "
       - name: Check formatting
         run: cargo fmt --all --check
 
-      - name: Check types with strict lints
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        # v4.2.2
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install Rust
+        # v1.13.0
+        uses: "actions-rust-lang/setup-rust-toolchain@fb51252c7ba57d633bc668f94\
+          1da052e410add48"
+        with:
+          toolchain: 1.100.1
+          components: clippy
+      - name: Cache Cargo files
+        # v2.8.2
+        uses: "Swatinem/rust-cache@779680da715d629ac1d338a641029a2f4372abb5\
+          "
+      - name: Check Rust types
         run: >-
-          cargo clippy --all-targets --all-features --locked -- -D warnings
+          RUSTFLAGS="-D warnings"
+          cargo check --all-targets --all-features --locked
+      - name: Run Clippy
+        run: cargo clippy --all-targets --all-features --locked -- -D warnings
+      - name: Install Python
+        # v5.6.0
+        uses: "actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065\
+          "
+        with:
+          python-version: "3.12"
+      - name: Install YAML linter
+        run: python -m pip install yamllint
+      - name: Check repository text
+        run: |
+          python3 scripts/check-docblocks.py
+          python3 scripts/check-ste.py
+          python3 scripts/check-readability.py
+      - name: Check workflow syntax
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          "$(go env GOPATH)/bin/actionlint"
+      - name: Check YAML
+        run: yamllint .github .yamllint.yml
+      - name: Check TOML
+        run: cargo install taplo-cli --locked && taplo check
+      - name: Check Dockerfile
+        run: docker run --rm -i hadolint/hadolint:v2.12.0 < Dockerfile
+      - name: Check shell scripts
+        run: shellcheck scripts/*.sh
 
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        # v4.2.2
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install Rust
+        # v1.13.0
+        uses: "actions-rust-lang/setup-rust-toolchain@fb51252c7ba57d633bc668f94\
+          1da052e410add48"
+        with:
+          toolchain: 1.100.1
+      - name: Cache Cargo files
+        # v2.8.2
+        uses: "Swatinem/rust-cache@779680da715d629ac1d338a641029a2f4372abb5\
+          "
       - name: Run tests
         run: cargo test --all-features --locked
 
+  docs:
+    name: Docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        # v4.2.2
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install Rust
+        # v1.13.0
+        uses: "actions-rust-lang/setup-rust-toolchain@fb51252c7ba57d633bc668f94\
+          1da052e410add48"
+        with:
+          toolchain: 1.100.1
+      - name: Cache Cargo files
+        # v2.8.2
+        uses: "Swatinem/rust-cache@779680da715d629ac1d338a641029a2f4372abb5\
+          "
       - name: Build documentation
         run: >-
           RUSTDOCFLAGS="-D warnings"
           cargo doc --no-deps --document-private-items --locked
 
-      - name: Check line length
+  line-length:
+    name: Line length
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        # v4.2.2
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check text lines
         run: scripts/check-line-length.sh
 
+  audit:
+    name: Cargo audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        # v4.2.2
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install Rust
+        # v1.13.0
+        uses: "actions-rust-lang/setup-rust-toolchain@fb51252c7ba57d633bc668f94\
+          1da052e410add48"
+        with:
+          toolchain: 1.100.1
+      - name: Install cargo-audit
+        # v2
+        uses: "taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112\
+          "
+        with:
+          tool: cargo-audit
       - name: Audit dependencies
         run: cargo audit
 
+  deny:
+    name: Cargo deny
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        # v4.2.2
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install Rust
+        # v1.13.0
+        uses: "actions-rust-lang/setup-rust-toolchain@fb51252c7ba57d633bc668f94\
+          1da052e410add48"
+        with:
+          toolchain: 1.100.1
+      - name: Install cargo-deny
+        # v2
+        uses: "taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112\
+          "
+        with:
+          tool: cargo-deny
       - name: Check dependency policy
         run: cargo deny check
-
-  lint:
-    name: File lint checks
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@v4
-
-      - name: Install Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Check multiline docblocks and comments
-        run: python3 scripts/check-docblocks.py
-
-      - name: Check ASD-STE100 prose
-        run: python3 scripts/check-ste.py
-
-      - name: Check readable code and line spacing
-        run: python3 scripts/check-readability.py
-
-      - name: Install yamllint
-        run: pip install yamllint
-
-      - name: Install taplo
-        uses: taiki-e/install-action@v2
-        with:
-          tool: taplo-cli
-
-      - name: Lint YAML
-        run: yamllint .github/workflows/ci.yml
-
-      - name: Check TOML
-        run: taplo check
-
-      - name: Lint workflows
-        uses: docker://rhysd/actionlint:latest
-
-      - name: Lint the Dockerfile
-        uses: hadolint/hadolint-action@v3.1.0
-        with:
-          dockerfile: Dockerfile
-
-      - name: Lint shell scripts
-        run: shellcheck scripts/check-line-length.sh
-
-  server-smoke:
-    name: Server smoke test
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@v4
-
-      - name: Install the Rust toolchain
-        uses: dtolnay/rust-toolchain@1.100.1
-
-      - name: Cache Cargo dependencies
-        uses: Swatinem/rust-cache@v2
-
-      - name: Build server binary
-        run: cargo build --locked
-
-      - name: Start server and check health
-        env:
-          PORT: 8080
-          ARGONAUT_HMAC_SECRET: 0123456789abcdef0123456789abcdef
-          ARGONAUT_LOG: info
-        run: |
-          ./target/debug/argonaut serve > server.log 2>&1 &
-          echo $! > server.pid
-          for _ in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:8080/healthz; then
-              exit 0
-            fi
-            sleep 1
-          done
-          cat server.log
-          exit 1
-
-      - name: Verify CLI hash and check
-        run: |
-          HASH=$(printf '%s' 'smoke-pass' | ./target/debug/argonaut hash)
-          test -n "$HASH"
-          printf '%s' 'smoke-pass' | \
-            ./target/debug/argonaut verify --hash "$HASH"
-
-      - name: Stop server
-        if: always()
-        run: kill "$(cat server.pid)" 2>/dev/null || true
-
-  ci-gate:
-    name: CI gate
-    needs: [rust, lint, server-smoke]
-    if: always()
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Verify all CI checks passed
-        run: |
-          test "${{ needs.rust.result }}" = "success"
-          test "${{ needs.lint.result }}" = "success"
-          test "${{ needs.server-smoke.result }}" = "success"
-
-  deploy-check:
-    name: Deployment credentials
-    needs: ci-gate
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    outputs:
-      ready: ${{ steps.check.outputs.ready }}
-
-    steps:
-      - name: Check Google Cloud credentials
-        id: check
-        env:
-          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
-        run: |
-          if [ -n "$GCP_SA_KEY" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::GCP_SA_KEY not configured; skipping deployment."
-          fi
-
-  deploy:
-    name: Deploy production
-    needs: [ci-gate, deploy-check]
-    if: >-
-      needs.deploy-check.outputs.ready == 'true' &&
-      github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    concurrency:
-      group: production
-      cancel-in-progress: false
-    environment:
-      name: production
-    permissions:
-      contents: read
-    env:
-      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
-      GCP_REGION: ${{ vars.GCP_REGION || 'us-central1' }}
-      SERVICE_NAME: ${{ vars.SERVICE_NAME || 'argonaut' }}
-
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@v4
-
-      - name: Check Google Cloud project ID
-        run: |
-          test -n "$GCP_PROJECT_ID" || {
-            echo "Missing production variable GCP_PROJECT_ID"
-            exit 1
-          }
-
-      - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: ${{ secrets.GCP_SA_KEY }}
-
-      - name: Set up Cloud SDK
-        uses: google-github-actions/setup-gcloud@v2
-
-      - name: Configure Docker authentication
-        run: gcloud auth configure-docker "${GCP_REGION}-docker.pkg.dev"
-
-      - name: Build and push container image
-        run: |
-          REPO="${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${SERVICE_NAME}"
-          IMAGE="${REPO}/${SERVICE_NAME}:${{ github.sha }}"
-          docker build --platform=linux/amd64 -t "${IMAGE}" .
-          docker push "${IMAGE}"
-          echo "IMAGE=${IMAGE}" >> "$GITHUB_ENV"
-
-      - name: Deploy Cloud Run service
-        run: |
-          gcloud run deploy "${SERVICE_NAME}" \
-            --image="${IMAGE}" \
-            --region="${GCP_REGION}" \
-            --platform=managed

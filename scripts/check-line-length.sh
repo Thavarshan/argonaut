@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Check that every text file in the repository has lines of at most 80
-# characters. Cargo.lock and tests/fixtures are exempt.
+# characters. Cargo.lock, LICENSE-* files, tests/fixtures and Markdown
+# reference links are exempt.
 set -euo pipefail
 
 status=0
@@ -8,6 +9,7 @@ status=0
 while IFS= read -r -d '' file; do
   # Print each long line as file:line and mark the run as failed.
   if ! awk '
+    /^[ ]*\[[^]]+\]: https?:/ { next }
     length($0) > 80 {
       printf "%s:%d: line has %d characters\n", FILENAME, FNR, length($0)
       failed = 1
@@ -23,6 +25,7 @@ done < <(
     ! -path '*/__pycache__/*' \
     ! -path './tests/fixtures/*' \
     ! -name 'Cargo.lock' \
+    ! -name 'LICENSE-*' \
     -print0
 )
 

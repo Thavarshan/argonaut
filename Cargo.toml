@@ -4,8 +4,24 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85.0"
 publish = false
-description = "Argon2id hashing and verification service for Cloud Run"
-license = "MIT"
+description = """
+Argonaut is a small Rust HTTP service. It hashes passwords and verifies \
+passwords with Argon2id. It runs on Google Cloud Run. A Cloudflare Worker \
+(auth service) calls Argonaut because Argon2id costs more CPU time than \
+the Worker limit of 10 ms."""
+license = "MIT OR Apache-2.0"
+authors = ["Thavarshan"]
+repository = "https://github.com/Thavarshan/argonaut"
+homepage = "https://github.com/Thavarshan/argonaut"
+readme = "README.md"
+keywords = [
+    "argon2",
+    "argon2id",
+    "password-hashing",
+    "axum",
+    "cloud-run",
+]
+categories = ["web-programming::http-server", "cryptography"]
 
 [dependencies]
 argon2 = "0.5.3"

@@ -1,0 +1,9 @@
+---
+blank_issues_enabled: false
+contact_links:
+  - name: Private security report
+    url: https://github.com/Thavarshan/argonaut/security/advisories
+    about: Do not report security issues in public.
+  - name: Questions and support
+    url: https://github.com/Thavarshan/argonaut/discussions
+    about: Ask questions in Discussions or read SUPPORT.md.
