@@ -24,7 +24,7 @@ keywords = [
 categories = ["web-programming::http-server", "cryptography"]
 
 [dependencies]
-argon2 = "0.5.3"
+argon2 = "0.6.0"
 axum = "0.8"
 clap = { version = "4.5", features = ["derive"] }
 hex = "0.4"
