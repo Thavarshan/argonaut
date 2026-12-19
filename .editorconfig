@@ -1,0 +1,35 @@
+# EditorConfig for Argonaut.
+# Rust formatting is decided by rustfmt.toml. These settings keep
+# editors in line with it, and with the 80-character limit.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+max_line_length = 80
+
+# Rust uses four spaces, the same as rustfmt.
+[*.rs]
+indent_size = 4
+
+# Two trailing spaces can mean a line break in Markdown.
+[*.md]
+trim_trailing_whitespace = false
+
+# Makefiles need tab characters.
+[Makefile]
+indent_style = tab
+
+# Generated or fixed-format files can have long lines.
+[Cargo.lock]
+max_line_length = off
+
+[tests/fixtures/**]
+max_line_length = off
+insert_final_newline = unset
+trim_trailing_whitespace = unset

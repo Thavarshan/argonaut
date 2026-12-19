@@ -1,0 +1,71 @@
+[package]
+name = "argonaut"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85.0"
+publish = false
+description = "Argon2id hashing and verification service for Cloud Run"
+license = "MIT"
+
+[dependencies]
+argon2 = "0.5.3"
+axum = "0.8"
+clap = { version = "4.5", features = ["derive"] }
+hex = "0.4"
+hmac = "0.12"
+password-hash = { version = "0.5", features = ["getrandom"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+subtle = "2.6"
+thiserror = "2"
+tokio = { version = "1", features = [
+    "macros",
+    "net",
+    "rt-multi-thread",
+    "signal",
+    "time",
+] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = [
+    "env-filter",
+    "json",
+] }
+zeroize = "1.8"
+
+[dev-dependencies]
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+unreachable_pub = "deny"
+missing_debug_implementations = "deny"
+trivial_casts = "deny"
+trivial_numeric_casts = "deny"
+unused_qualifications = "deny"
+unused_lifetimes = "deny"
+
+[lints.clippy]
+pedantic = { level = "deny", priority = -1 }
+excessive_nesting = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
+as_conversions = "deny"
+arithmetic_side_effects = "deny"
+missing_docs_in_private_items = "deny"
+print_stdout = "deny"
+print_stderr = "deny"

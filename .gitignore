@@ -1,0 +1,38 @@
+# Build output
+/target/
+**/*.rs.bk
+__pycache__/
+*.pyc
+
+# Local environment and secrets
+# Never commit a real HMAC secret or a cloud key.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+service-account*.json
+credentials*.json
+
+# Test coverage and profiling
+*.profraw
+*.profdata
+lcov.info
+cobertura.xml
+/coverage/
+tarpaulin-report.html
+perf.data*
+flamegraph.svg
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db

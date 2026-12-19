@@ -1,0 +1,8 @@
+# Keep functions short and shallow so each one reads as one step.
+too-many-lines-threshold = 40
+
+# Accept up to four arguments, so each call stays easy to read.
+too-many-arguments-threshold = 4
+
+# Count the function body as depth one, so control flow stops at two.
+excessive-nesting-threshold = 3

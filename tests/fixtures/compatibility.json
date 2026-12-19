@@ -1,0 +1,5 @@
+{
+  "source": "Python argon2-cffi 25.1.0 low_level.hash_secret, Type.ID, version=19",
+  "plaintext": "argonaut-compat-throwaway-password",
+  "phc": "$argon2id$v=19$m=19456,t=2,p=1$Y29tcGF0Zml4dHVyZXNsdA$3eHSaVbjAsDqPQ0ncoa2KTdGowDe4lXZeVHjwYLxKy4"
+}

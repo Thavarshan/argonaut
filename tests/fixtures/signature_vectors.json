@@ -1,0 +1,18 @@
+[
+  {
+    "secret": "argonaut-test-secret-0123456789abcdef",
+    "timestamp": 1700000000,
+    "method": "POST",
+    "path": "/v1/verify",
+    "body": "{\"password\":\"example\",\"hash\":null}",
+    "expected_signature": "55e0748f99009d9076a2a5c8622fab5eee5b665db80aeb894d7c9fab86212fd1"
+  },
+  {
+    "secret": "argonaut-test-secret-0123456789abcdef",
+    "timestamp": 1700000100,
+    "method": "POST",
+    "path": "/v1/hash",
+    "body": "{\"password\":\"example\"}",
+    "expected_signature": "e491b74cad66967af41975c05d5fac2ea8a9d9faeca5ad52988a280c7e6e31d4"
+  }
+]
