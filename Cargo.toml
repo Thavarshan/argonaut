@@ -28,7 +28,7 @@ argon2 = "0.5.3"
 axum = "0.8"
 clap = { version = "4.5", features = ["derive"] }
 hex = "0.4"
-hmac = "0.12"
+hmac = "0.13"
 password-hash = { version = "0.5", features = ["getrandom"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
