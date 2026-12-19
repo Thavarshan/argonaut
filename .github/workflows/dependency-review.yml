@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Check out the repository
         # v4.2.2
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Review dependency changes
         # v4.7.3
         uses: "actions/dependency-review-action@595b5aeba73380359d98a5e087f648d\
