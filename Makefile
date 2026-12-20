@@ -60,8 +60,7 @@ doc: ## Build Rust documentation with warnings denied.
 	RUSTDOCFLAGS="-D warnings" \
 		cargo doc --no-deps --document-private-items --locked
 
-audit: ## Check dependency advisories and policy.
-	cargo audit
+audit: ## Check dependency advisories and policy with cargo-deny.
 	cargo deny check
 
 line-length: ## Check the 80-column limit.

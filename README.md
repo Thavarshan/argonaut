@@ -131,7 +131,7 @@ Install the Rust toolchain listed in `rust-toolchain.toml`. Run
 | `make lint` | Run Rust and repository text lints. |
 | `make test` | Run unit, integration, and documentation tests. |
 | `make doc` | Build Rust documentation. |
-| `make audit` | Check dependency advisories and policy. |
+| `make audit` | Check dependency advisories and policy with cargo-deny. |
 | `make line-length` | Check the 80-column limit. |
 | `make ci` | Run the local check set. |
 | `make run` | Run the HTTP service. |

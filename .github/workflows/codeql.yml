@@ -16,6 +16,9 @@ jobs:
   analyze:
     name: Analyze Rust
     runs-on: ubuntu-latest
+    # Dependabot pull requests have read-only tokens and cannot upload SARIF.
+    # Main-branch pushes and the scheduled scan still analyze those changes.
+    if: github.actor != 'dependabot[bot]'
     permissions:
       actions: read
       contents: read

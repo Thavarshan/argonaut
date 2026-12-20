@@ -18,7 +18,7 @@ Run `make help` to list the development targets. Common targets are:
 | `make lint` | Run strict lints and source checks. |
 | `make test` | Run unit, integration, and documentation tests. |
 | `make doc` | Build Rust documentation. |
-| `make audit` | Check dependency advisories and policy. |
+| `make audit` | Check dependency advisories and policy with cargo-deny. |
 | `make line-length` | Check the 80-column limit. |
 | `make ci` | Run the complete local check set. |
 | `make run` | Run the HTTP service. |

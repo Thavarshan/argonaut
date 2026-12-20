@@ -32,10 +32,10 @@ Semantic Versioning.
 - The README now explains the project purpose, API, security model,
   configuration, development checks and FAQ.
 - The line-length checker documents its Markdown reference exception.
-- CI runs format, lint, test, docs, line-length, audit, and deny jobs.
+- CI consolidates dependency checks in the cargo-deny job.
 
 ### Security
 
 - The project states that it has not had an independent security audit.
 - The security policy explains private vulnerability reporting.
-- CI checks dependencies with `cargo audit` and `cargo deny`.
+- CI checks dependency advisories and policy with `cargo deny`.
