@@ -27,16 +27,16 @@ jobs:
         with:
           persist-credentials: false
       - name: Run Scorecard
-        # v2.4.1
-        uses: "ossf/scorecard-action@ea651e62978af7915d09fe2e282747c798bf2dab\
-          "
+        # v2.6.0
+        uses: "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314d\
+          ee9538a5"
         with:
           results_file: results.sarif
           results_format: sarif
           publish_results: true
       - name: Upload SARIF results
-        # v3
-        uses: "github/codeql-action/upload-sarif@6c5e0c29fc5fd9142d11e4ec66d615\
-          dd8aeeb0fc"
+        # v4.39.7
+        uses: "github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218\
+          ac93b5274e7c297b2c"
         with:
           sarif_file: results.sarif
