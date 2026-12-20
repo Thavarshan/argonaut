@@ -33,6 +33,8 @@ Semantic Versioning.
   configuration, development checks and FAQ.
 - The line-length checker documents its Markdown reference exception.
 - CI consolidates dependency checks in the cargo-deny job.
+- Dependabot version updates and automated security-update PRs are
+  disabled.
 
 ### Security
 

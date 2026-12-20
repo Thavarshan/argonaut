@@ -115,8 +115,8 @@ run_change "Set repository topics" \
 
 optional_change "Enable vulnerability alerts" \
   gh api "repos/$repository/vulnerability-alerts" --method PUT
-optional_change "Enable Dependabot security updates" \
-  gh api "repos/$repository/automated-security-fixes" --method PUT
+optional_change "Disable Dependabot security updates" \
+  gh api "repos/$repository/automated-security-fixes" --method DELETE
 optional_change "Enable secret scanning and push protection" \
   gh api "repos/$repository" --method PATCH \
   -F "security_and_analysis[secret_scanning][status]=enabled" \

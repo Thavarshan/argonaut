@@ -21,8 +21,8 @@ commit, push, or deploy.
 
 - Repository description, homepage, topics, and feature switches.
 - Squash-only merges, auto-merge, and branch deletion after merge.
-- Vulnerability alerts, Dependabot security updates, secret scanning,
-  push protection, and private vulnerability reporting.
+- Vulnerability alerts, secret scanning, push protection, and private
+  vulnerability reporting; Dependabot security updates are disabled.
 - Labels for common issue and pull request types.
 - A default-branch ruleset with pull requests, CI checks, linear history,
   no force pushes or deletion, and resolved review conversations.
